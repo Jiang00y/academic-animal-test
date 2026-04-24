@@ -4,34 +4,29 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>测测你是哪种学术动物</title>
-  <meta name="description" content="12 道题，1 分钟测出你的科研精神物种。">
+  <meta name="description" content="10 道题，鉴定你的科研精神物种。结果可能不准，但一定很冒犯。">
   <style>
     :root {
-      --bg: #f7f4ff;
+      --bg: #fff6d8;
       --panel: #ffffff;
-      --panel-soft: rgba(255, 255, 255, 0.72);
-      --ink: #1f1f1f;
-      --muted: #666666;
-      --purple: #7653d8;
-      --purple-deep: #5530be;
-      --purple-soft: #ece4ff;
-      --yellow: #ffe66d;
-      --pink: #ff8fab;
-      --line: rgba(118, 83, 216, 0.16);
-      --shadow: 0 18px 45px rgba(92, 59, 185, 0.16);
-      --radius-xl: 28px;
-      --radius-lg: 22px;
+      --panel-soft: rgba(255, 255, 255, 0.88);
+      --title: #f2b84b;
+      --button: #ffd56a;
+      --button-border: #e4a93a;
+      --highlight: #fff0b8;
+      --ink: #3a2a1a;
+      --muted: #7a674a;
+      --line: rgba(117, 82, 20, 0.14);
+      --shadow: 0 18px 42px rgba(117, 82, 20, 0.14);
+      --max-width: 480px;
+      --radius-xl: 24px;
+      --radius-lg: 20px;
       --radius-md: 18px;
       --radius-sm: 14px;
-      --max-width: 480px;
     }
 
     * {
       box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
     }
 
     body {
@@ -41,9 +36,9 @@
         "Microsoft YaHei", sans-serif;
       color: var(--ink);
       background:
-        radial-gradient(circle at top left, rgba(255, 230, 109, 0.48), transparent 28%),
-        radial-gradient(circle at top right, rgba(118, 83, 216, 0.18), transparent 24%),
-        linear-gradient(180deg, #fbf8ff 0%, var(--bg) 46%, #efe7ff 100%);
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.45), transparent 26%),
+        radial-gradient(circle at top right, rgba(255, 213, 106, 0.38), transparent 30%),
+        linear-gradient(180deg, #fffbe9 0%, var(--bg) 42%, #fff1bf 100%);
     }
 
     body::before {
@@ -52,34 +47,34 @@
       inset: 0;
       pointer-events: none;
       background-image:
-        linear-gradient(rgba(118, 83, 216, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(118, 83, 216, 0.04) 1px, transparent 1px);
-      background-size: 20px 20px;
-      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.65), transparent 86%);
+        linear-gradient(rgba(117, 82, 20, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(117, 82, 20, 0.035) 1px, transparent 1px);
+      background-size: 22px 22px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.7), transparent 86%);
     }
 
     button,
-    input,
     textarea {
       font: inherit;
     }
 
     button {
-      cursor: pointer;
       border: 0;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .app {
       width: min(100%, var(--max-width));
       margin: 0 auto;
-      padding: 22px 16px 40px;
+      padding: 18px 16px 36px;
       position: relative;
       z-index: 1;
     }
 
     .screen {
       display: none;
-      animation: fade-up 0.42s ease;
+      animation: fade-up 0.36s ease;
     }
 
     .screen.active {
@@ -92,14 +87,14 @@
       gap: 8px;
       padding: 8px 12px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.68);
-      border: 1px solid rgba(118, 83, 216, 0.14);
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid var(--line);
       color: var(--muted);
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      backdrop-filter: blur(14px);
+      box-shadow: 0 10px 22px rgba(117, 82, 20, 0.08);
     }
 
     .eyebrow::before {
@@ -107,189 +102,158 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--purple);
-      box-shadow: 0 0 0 5px rgba(118, 83, 216, 0.12);
+      background: var(--title);
+      box-shadow: 0 0 0 5px rgba(242, 184, 75, 0.16);
     }
 
     .hero {
-      padding-top: 8px;
+      padding-top: 10px;
     }
 
     .hero-title {
-      margin: 18px 0 14px;
-      font-size: clamp(38px, 10vw, 56px);
+      margin: 16px 0 14px;
+      font-size: clamp(40px, 10vw, 56px);
       line-height: 0.98;
       font-weight: 900;
       letter-spacing: -0.05em;
-      color: var(--purple);
+      color: var(--title);
+      text-shadow: 0 4px 0 rgba(255, 255, 255, 0.55);
     }
 
-    .hero-title .marker {
-      display: inline-block;
-      padding: 0 8px 4px;
-      margin: 0 4px;
-      border-radius: 14px;
-      background: var(--yellow);
-      color: var(--purple-deep);
-      transform: rotate(-2.4deg);
-      box-shadow: 0 10px 22px rgba(255, 230, 109, 0.38);
+    .hero-copy,
+    .hero-subcopy,
+    .footnote,
+    .quiz-note,
+    .loading-copy,
+    .result-title,
+    .result-description {
+      line-height: 1.72;
     }
 
     .hero-copy {
       margin: 0;
-      color: var(--ink);
-      font-size: 16px;
-      line-height: 1.72;
-      font-weight: 700;
+      font-size: 17px;
+      font-weight: 800;
     }
 
     .hero-subcopy {
-      margin: 14px 0 0;
+      margin: 12px 0 0;
       color: var(--muted);
       font-size: 15px;
-      line-height: 1.75;
-    }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin: 24px 0 22px;
-    }
-
-    .chip {
-      padding: 10px 14px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.82);
-      border: 1px solid rgba(118, 83, 216, 0.16);
-      box-shadow: 0 8px 20px rgba(118, 83, 216, 0.07);
-      font-size: 14px;
-      font-weight: 700;
     }
 
     .hero-card,
-    .tip-card,
     .question-card,
-    .result-meta,
+    .result-summary,
     .result-stats,
     .result-actions {
       background: var(--panel-soft);
-      border: 1px solid rgba(118, 83, 216, 0.14);
-      backdrop-filter: blur(16px);
+      border: 1px solid var(--line);
       box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
     }
 
     .hero-card {
-      padding: 22px 20px;
+      margin-top: 22px;
+      padding: 22px 18px;
       border-radius: var(--radius-xl);
       position: relative;
       overflow: hidden;
     }
 
     .hero-card::after {
-      content: "科研发疯风";
+      content: "科研精神物种";
       position: absolute;
       right: -22px;
       top: 18px;
-      padding: 7px 28px;
-      background: var(--purple);
-      color: #fff;
+      padding: 8px 24px;
+      background: var(--highlight);
+      border: 1px solid rgba(228, 169, 58, 0.45);
+      color: var(--ink);
       font-size: 12px;
       font-weight: 800;
-      letter-spacing: 0.06em;
-      transform: rotate(16deg);
-      box-shadow: 0 12px 24px rgba(118, 83, 216, 0.22);
+      transform: rotate(14deg);
     }
 
     .hero-card p {
       margin: 0;
-      padding-right: 80px;
-      font-size: 16px;
-      line-height: 1.75;
-      font-weight: 700;
+      padding-right: 78px;
+      font-size: 18px;
+      font-weight: 900;
+      line-height: 1.6;
     }
 
     .hero-card strong {
-      color: var(--purple);
-    }
-
-    .tip-card {
-      margin-top: 14px;
-      padding: 16px 18px;
-      border-radius: var(--radius-lg);
-      font-size: 14px;
-      line-height: 1.7;
-      color: #6a5600;
-      background:
-        linear-gradient(180deg, rgba(255, 230, 109, 0.9), rgba(255, 243, 175, 0.88));
-      border-color: rgba(255, 230, 109, 0.78);
-      box-shadow: 0 14px 30px rgba(255, 230, 109, 0.24);
-    }
-
-    .tip-card strong {
-      color: #4b3900;
+      color: #c38316;
     }
 
     .primary-btn,
     .secondary-btn,
     .ghost-btn,
-    .option-btn {
+    .option-btn,
+    .tiny-btn {
       width: 100%;
       border-radius: 18px;
       transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease,
         border-color 0.18s ease;
-      -webkit-tap-highlight-color: transparent;
     }
 
     .primary-btn {
-      margin-top: 24px;
-      padding: 18px 20px;
-      background: linear-gradient(135deg, var(--purple) 0%, #8b63ff 100%);
-      color: #fff;
+      margin-top: 22px;
+      min-height: 58px;
+      padding: 16px 18px;
+      background: linear-gradient(180deg, #ffdf82 0%, var(--button) 100%);
+      color: var(--ink);
+      border: 2px solid var(--button-border);
+      box-shadow: 0 14px 26px rgba(228, 169, 58, 0.24);
       font-size: 18px;
-      font-weight: 800;
-      box-shadow: 0 16px 30px rgba(118, 83, 216, 0.3);
+      font-weight: 900;
     }
 
     .secondary-btn,
-    .ghost-btn {
-      padding: 15px 16px;
+    .ghost-btn,
+    .tiny-btn {
+      min-height: 52px;
+      padding: 14px 16px;
       font-size: 15px;
       font-weight: 800;
+      border: 1px solid var(--line);
     }
 
     .secondary-btn {
-      background: var(--yellow);
-      color: var(--purple-deep);
-      box-shadow: 0 14px 24px rgba(255, 230, 109, 0.28);
+      background: var(--button);
+      color: var(--ink);
+      border: 2px solid var(--button-border);
+      box-shadow: 0 12px 24px rgba(228, 169, 58, 0.18);
     }
 
-    .ghost-btn {
-      background: rgba(255, 255, 255, 0.84);
-      color: var(--purple);
-      border: 1px solid rgba(118, 83, 216, 0.16);
+    .ghost-btn,
+    .tiny-btn {
+      background: rgba(255, 255, 255, 0.86);
+      color: var(--muted);
     }
 
     .primary-btn:hover,
     .secondary-btn:hover,
     .ghost-btn:hover,
-    .option-btn:hover {
+    .option-btn:hover,
+    .tiny-btn:hover {
       transform: translateY(-1px);
     }
 
     .primary-btn:active,
     .secondary-btn:active,
     .ghost-btn:active,
-    .option-btn:active {
+    .option-btn:active,
+    .tiny-btn:active {
       transform: scale(0.98);
     }
 
     .footnote {
-      margin: 16px 0 0;
-      text-align: center;
+      margin: 14px 0 0;
       color: var(--muted);
       font-size: 13px;
-      line-height: 1.6;
+      text-align: center;
     }
 
     .quiz-head {
@@ -300,36 +264,31 @@
       margin-bottom: 12px;
     }
 
-    .quiz-progress-meta {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .quiz-progress-value {
-      color: var(--purple);
+    .quiz-progress {
+      color: var(--title);
+      font-size: 14px;
       font-weight: 900;
     }
 
     .progress {
       width: 100%;
       height: 10px;
-      border-radius: 999px;
-      background: rgba(118, 83, 216, 0.1);
-      overflow: hidden;
       margin-bottom: 18px;
+      border-radius: 999px;
+      background: rgba(228, 169, 58, 0.18);
+      overflow: hidden;
     }
 
     .progress-fill {
       height: 100%;
       width: 0;
       border-radius: inherit;
-      background: linear-gradient(90deg, var(--purple), #a07aff);
-      transition: width 0.28s ease;
+      background: linear-gradient(90deg, #f2b84b, #ffd56a);
+      transition: width 0.26s ease;
     }
 
     .question-card {
-      padding: 22px 18px;
+      padding: 20px 18px;
       border-radius: var(--radius-xl);
       margin-bottom: 14px;
     }
@@ -339,8 +298,8 @@
       align-items: center;
       padding: 7px 12px;
       border-radius: 999px;
-      background: rgba(118, 83, 216, 0.1);
-      color: var(--purple);
+      background: var(--highlight);
+      color: #b47916;
       font-size: 12px;
       font-weight: 900;
       letter-spacing: 0.08em;
@@ -348,7 +307,7 @@
     }
 
     .question-title {
-      margin: 16px 0 0;
+      margin: 14px 0 0;
       font-size: clamp(24px, 6vw, 30px);
       line-height: 1.35;
       font-weight: 900;
@@ -366,17 +325,11 @@
       gap: 12px;
       align-items: start;
       padding: 16px;
-      background: rgba(255, 255, 255, 0.86);
-      border: 1px solid rgba(118, 83, 216, 0.15);
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 24px rgba(117, 82, 20, 0.08);
       text-align: left;
       color: var(--ink);
-      box-shadow: 0 10px 24px rgba(118, 83, 216, 0.08);
-    }
-
-    .option-btn.is-selected {
-      background: #efe8ff;
-      border-color: rgba(118, 83, 216, 0.52);
-      box-shadow: 0 14px 24px rgba(118, 83, 216, 0.12);
     }
 
     .option-key {
@@ -386,29 +339,33 @@
       width: 30px;
       height: 30px;
       border-radius: 10px;
-      background: rgba(118, 83, 216, 0.1);
-      color: var(--purple);
+      background: var(--highlight);
+      color: #b47916;
       font-size: 13px;
       font-weight: 900;
     }
 
+    .option-btn.is-selected {
+      background: #fff8dd;
+      border-color: rgba(228, 169, 58, 0.58);
+    }
+
     .option-btn.is-selected .option-key {
-      background: var(--purple);
+      background: var(--title);
       color: #fff;
     }
 
     .option-text {
       font-size: 15px;
-      line-height: 1.6;
       font-weight: 700;
+      line-height: 1.6;
     }
 
     .quiz-note {
       margin: 12px 0 0;
-      text-align: center;
       color: var(--muted);
       font-size: 13px;
-      line-height: 1.6;
+      text-align: center;
     }
 
     .quiz-actions {
@@ -417,24 +374,13 @@
       margin-top: 16px;
     }
 
-    .tiny-btn {
-      flex: 1;
-      min-height: 46px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.8);
-      color: var(--muted);
-      border: 1px solid rgba(118, 83, 216, 0.14);
-      font-size: 14px;
-      font-weight: 800;
-    }
-
     .tiny-btn[disabled] {
       opacity: 0.45;
       cursor: not-allowed;
     }
 
     .loading {
-      padding: 64px 18px 12px;
+      padding: 64px 18px 10px;
       text-align: center;
     }
 
@@ -442,32 +388,30 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 100px;
-      height: 100px;
-      border-radius: 32px;
-      background: linear-gradient(135deg, var(--purple), #9f7eff);
-      color: #fff;
-      font-size: 50px;
-      box-shadow: 0 18px 34px rgba(118, 83, 216, 0.3);
+      width: 98px;
+      height: 98px;
+      border-radius: 30px;
+      background: linear-gradient(180deg, #ffe08b 0%, #f5bc4d 100%);
+      box-shadow: 0 18px 32px rgba(228, 169, 58, 0.26);
+      font-size: 48px;
       animation: bob 1.2s ease-in-out infinite;
     }
 
     .loading-title {
       margin: 22px 0 8px;
+      color: #c38316;
       font-size: 28px;
       font-weight: 900;
-      color: var(--purple);
     }
 
     .loading-copy {
       margin: 0;
       color: var(--muted);
       font-size: 15px;
-      line-height: 1.7;
     }
 
     .result-head {
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .result-label {
@@ -475,32 +419,30 @@
       align-items: center;
       padding: 8px 12px;
       border-radius: 999px;
-      background: rgba(118, 83, 216, 0.1);
-      color: var(--purple);
+      background: var(--highlight);
+      color: #b47916;
       font-size: 12px;
       font-weight: 900;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
     }
 
     .result-title {
       margin: 14px 0 0;
       font-size: 16px;
-      line-height: 1.6;
-      color: var(--ink);
       font-weight: 700;
     }
 
     .poster {
-      position: relative;
       padding: 24px 20px 20px;
-      border-radius: 32px;
+      border-radius: 28px;
       background:
-        radial-gradient(circle at 100% 0%, rgba(255, 230, 109, 0.36), transparent 28%),
-        linear-gradient(145deg, #7d58e0 0%, #6137d1 76%);
-      color: #fff;
+        radial-gradient(circle at 100% 0%, rgba(255, 255, 255, 0.4), transparent 24%),
+        linear-gradient(180deg, #fffef9 0%, #fff4c6 100%);
+      border: 2px solid rgba(228, 169, 58, 0.36);
+      box-shadow: 0 22px 36px rgba(117, 82, 20, 0.14);
+      position: relative;
       overflow: hidden;
-      box-shadow: 0 24px 40px rgba(97, 55, 209, 0.32);
     }
 
     .poster::before,
@@ -508,25 +450,29 @@
       content: "";
       position: absolute;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 213, 106, 0.34);
     }
 
     .poster::before {
-      width: 180px;
-      height: 180px;
-      right: -50px;
-      top: -66px;
+      width: 140px;
+      height: 140px;
+      top: -56px;
+      right: -30px;
     }
 
     .poster::after {
-      width: 120px;
-      height: 120px;
-      left: -34px;
-      bottom: -42px;
+      width: 100px;
+      height: 100px;
+      bottom: -36px;
+      left: -18px;
     }
 
     .poster-kicker,
-    .poster-footer {
+    .poster-footer,
+    .poster-emoji,
+    .poster-name,
+    .poster-subtitle,
+    .poster-quote {
       position: relative;
       z-index: 1;
     }
@@ -537,78 +483,72 @@
       gap: 8px;
       padding: 8px 12px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 240, 184, 0.9);
+      color: var(--muted);
       font-size: 12px;
       font-weight: 800;
       letter-spacing: 0.08em;
     }
 
     .poster-emoji {
-      margin: 18px 0 8px;
-      font-size: 64px;
+      margin: 18px 0 6px;
+      font-size: 60px;
       line-height: 1;
-      position: relative;
-      z-index: 1;
     }
 
     .poster-name {
       margin: 0;
-      font-size: clamp(34px, 9vw, 44px);
+      font-size: clamp(34px, 9vw, 42px);
       line-height: 1.02;
       font-weight: 900;
       letter-spacing: -0.06em;
-      position: relative;
-      z-index: 1;
+      color: var(--ink);
     }
 
     .poster-subtitle {
-      position: relative;
-      z-index: 1;
       margin: 10px 0 0;
+      color: var(--muted);
       font-size: 15px;
       line-height: 1.6;
-      color: rgba(255, 255, 255, 0.84);
       font-weight: 700;
     }
 
     .poster-quote {
-      position: relative;
-      z-index: 1;
       display: inline-block;
       margin-top: 16px;
       padding: 11px 14px;
       border-radius: 16px;
-      background: var(--yellow);
-      color: #4c2e00;
+      background: var(--button);
+      border: 1px solid rgba(228, 169, 58, 0.5);
+      color: var(--ink);
       font-size: 15px;
-      line-height: 1.5;
+      line-height: 1.6;
       font-weight: 900;
-      box-shadow: 0 14px 24px rgba(0, 0, 0, 0.12);
     }
 
     .poster-footer {
-      margin-top: 22px;
+      margin-top: 18px;
       padding-top: 14px;
-      border-top: 1px dashed rgba(255, 255, 255, 0.24);
+      border-top: 1px dashed rgba(122, 103, 74, 0.28);
+      color: var(--muted);
+      font-size: 12px;
       display: flex;
       justify-content: space-between;
       gap: 12px;
-      font-size: 12px;
-      color: rgba(255, 255, 255, 0.78);
       flex-wrap: wrap;
     }
 
-    .result-meta,
+    .result-summary,
     .result-stats,
     .result-actions {
       margin-top: 14px;
-      border-radius: var(--radius-xl);
       padding: 18px;
+      border-radius: var(--radius-xl);
     }
 
     .section-title {
       margin: 0 0 12px;
-      color: var(--purple);
+      color: #c38316;
       font-size: 13px;
       font-weight: 900;
       letter-spacing: 0.08em;
@@ -618,38 +558,9 @@
     .result-description {
       margin: 0;
       font-size: 15px;
-      line-height: 1.75;
-      color: var(--ink);
     }
 
-    .symptoms {
-      display: grid;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .symptom {
-      display: grid;
-      grid-template-columns: 12px 1fr;
-      gap: 10px;
-      align-items: start;
-      font-size: 15px;
-      line-height: 1.6;
-      color: var(--ink);
-      font-weight: 700;
-    }
-
-    .symptom::before {
-      content: "";
-      width: 8px;
-      height: 8px;
-      margin-top: 8px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--pink), var(--yellow));
-      box-shadow: 0 0 0 6px rgba(255, 143, 171, 0.12);
-    }
-
-    .stats-grid {
+    .result-stats-grid {
       display: grid;
       gap: 10px;
     }
@@ -661,16 +572,16 @@
       gap: 12px;
       padding: 12px 14px;
       border-radius: 16px;
-      background: rgba(118, 83, 216, 0.06);
+      background: rgba(255, 240, 184, 0.64);
       font-size: 14px;
-      line-height: 1.5;
       font-weight: 700;
+      line-height: 1.5;
     }
 
     .stat-item strong {
-      color: var(--purple);
-      font-weight: 900;
+      color: #b47916;
       letter-spacing: 0.08em;
+      font-weight: 900;
     }
 
     .result-actions {
@@ -681,20 +592,20 @@
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 26px;
+      bottom: 24px;
       transform: translate(-50%, 18px);
       min-width: 200px;
       max-width: calc(100vw - 32px);
       padding: 12px 16px;
       border-radius: 999px;
-      background: rgba(31, 31, 31, 0.9);
+      background: rgba(58, 42, 26, 0.92);
       color: #fff;
       text-align: center;
       font-size: 14px;
       font-weight: 700;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.25s ease;
+      transition: opacity 0.24s ease, transform 0.24s ease;
       z-index: 10;
     }
 
@@ -734,7 +645,7 @@
       }
 
       50% {
-        transform: translateY(-10px);
+        transform: translateY(-8px);
       }
     }
 
@@ -745,10 +656,14 @@
       }
 
       .hero-card p {
-        padding-right: 60px;
+        padding-right: 58px;
       }
 
       .quiz-actions {
+        flex-direction: column;
+      }
+
+      .poster-footer {
         flex-direction: column;
       }
     }
@@ -761,7 +676,7 @@
       body::before,
       .toast,
       .result-head,
-      .result-meta,
+      .result-summary,
       .result-stats,
       .result-actions,
       #start-screen,
@@ -781,10 +696,9 @@
       }
 
       .poster {
-        box-shadow: none;
-        margin: 0;
-        border-radius: 0;
         min-height: 100vh;
+        border-radius: 0;
+        box-shadow: none;
       }
     }
   </style>
@@ -794,36 +708,29 @@
     <section id="start-screen" class="screen active">
       <div class="hero">
         <div class="eyebrow">学术物种鉴定中心</div>
-        <h1 class="hero-title">测测你是<br>哪种<span class="marker">学术</span><br>动物</h1>
-        
+        <h1 class="hero-title">测测你是<br>哪种学术动物</h1>
+        <p class="hero-copy">10 道题，鉴定你的科研精神物种。</p>
         <p class="hero-subcopy">
-          12 道题，1 分钟测出你的科研精神物种。谨慎测试，结果可能比导师评价更准确。
+          你是到工位先觅食的学术吗喽，还是进展慢到肉眼不可见的学术蜗牛？
+          结果可能不准，但一定很冒犯。
         </p>
-
 
         <div class="hero-card">
           <p>
-            <strong>12 道题</strong>，检测你的科研精神物种。
-            结果可能不准，但一定很冒犯。
+            点进去，按<strong>真实状态</strong>答。
+            不要选理想中的自己。
           </p>
         </div>
 
-        <div class="tip-card">
-          请选择最像你<strong>真实状态</strong>的选项，不要选你理想中的样子。
-          这不是答辩现场，不需要包装自己。
-        </div>
-
         <button id="start-btn" class="primary-btn" type="button">开始鉴定</button>
-        <p class="footnote">手机端优先设计，结果页已适配截图分享。</p>
+        <p class="footnote">请选择真实状态，不要选择理想人设。</p>
       </div>
     </section>
 
     <section id="quiz-screen" class="screen" aria-live="polite">
       <div class="quiz-head">
-        <div class="eyebrow">答题进行中</div>
-        <div class="quiz-progress-meta">
-          <span class="quiz-progress-value" id="progress-text">1 / 12</span>
-        </div>
+        <div class="eyebrow">答题中</div>
+        <div id="progress-text" class="quiz-progress">1 / 10</div>
       </div>
 
       <div class="progress" aria-hidden="true">
@@ -831,13 +738,13 @@
       </div>
 
       <div class="question-card">
-        <span class="question-index" id="question-index">第 1 题</span>
+        <span id="question-index" class="question-index">第 1 题</span>
         <h2 id="question-title" class="question-title"></h2>
       </div>
 
       <div id="options" class="options"></div>
 
-      <p class="quiz-note">请选择最像你的真实状态，不要选择你理想中的样子。</p>
+      <p class="quiz-note">点击选项后自动进入下一题。</p>
 
       <div class="quiz-actions">
         <button id="prev-btn" class="tiny-btn" type="button">上一题</button>
@@ -847,11 +754,9 @@
 
     <section id="loading-screen" class="screen">
       <div class="loading">
-        <div class="loading-badge" aria-hidden="true">🔬</div>
-        <h2 class="loading-title">正在分析学术基因</h2>
-        <p class="loading-copy">
-          系统正在比对你的工位习性、DDL 行为和办公室求生模式。
-        </p>
+        <div class="loading-badge" aria-hidden="true">🧪</div>
+        <h2 class="loading-title">正在鉴定学术物种</h2>
+        <p class="loading-copy">系统正在比对你的组会习性、论文状态和工位求生方式。</p>
       </div>
     </section>
 
@@ -868,26 +773,24 @@
         <p id="result-subtitle" class="poster-subtitle"></p>
         <div id="result-quote" class="poster-quote"></div>
         <div class="poster-footer">
-          <span>12 题鉴定</span>
-          <span>适合截图传播</span>
-          <span>科研精神物种报告</span>
+          <span>10 题鉴定</span>
+          <span>淡黄色学术测评</span>
+          <span>适合直接截图</span>
         </div>
       </article>
 
-      <div class="result-meta">
+      <div class="result-summary">
         <h3 class="section-title">结果说明</h3>
         <p id="result-description" class="result-description"></p>
-        <div id="result-symptoms" class="symptoms"></div>
       </div>
 
       <div class="result-stats">
         <h3 class="section-title">学术档案</h3>
-        <div id="result-stats-grid" class="stats-grid"></div>
+        <div id="result-stats-grid" class="result-stats-grid"></div>
       </div>
 
       <div class="result-actions">
         <button id="copy-btn" class="secondary-btn" type="button">复制我的学术物种</button>
-        <button id="save-btn" class="primary-btn" type="button">保存截图</button>
         <button id="restart-btn" class="ghost-btn" type="button">重新投胎</button>
       </div>
     </section>
@@ -901,135 +804,93 @@
 
     const questions = [
       {
-        question: "你到工位后的第一件事通常是？",
+        title: "你到工位第一件事是？",
         options: [
-          { text: "先翻桌面和抽屉，看看有没有吃的。", type: "monkey" },
-          { text: "假装路过，顺便扫一眼同门的屏幕。", type: "giraffe" },
-          { text: "打开昨天那个惨不忍睹的文件，继续硬滚。", type: "dungbeetle" },
-          { text: "坐下，发呆，大脑显示“暂无内容”。", type: "paramecium" },
-          { text: "慢慢坐下，天塌了也先喝口水。", type: "capybara" },
-          { text: "打开文档，盯着标题看二十分钟。", type: "snail" }
+          { text: "先找点吃的哄自己。", type: "monkey" },
+          { text: "假装路过看一眼同门屏幕。", type: "giraffe" },
+          { text: "坐下发呆，大脑空白。", type: "paramecium" },
+          { text: "慢慢打开文档，但不一定动笔。", type: "snail" }
         ]
       },
       {
-        question: "组会前一天晚上，你通常在？",
+        title: "导师突然问：“最近进展怎么样？”",
         options: [
-          { text: "一边赶 PPT，一边用零食奖励自己每完成一页。", type: "monkey" },
-          { text: "疯狂观察别人 PPT 页数，判断自己会不会死。", type: "giraffe" },
-          { text: "把所有不成形的结果包装成“初步探索”。", type: "dungbeetle" },
-          { text: "对着空白 PPT 思考人生，但没有人生也没有 PPT。", type: "paramecium" },
-          { text: "稳定地接受明天可能发生的一切。", type: "capybara" },
-          { text: "把上一周 PPT 改个日期，进入低速更新模式。", type: "snail" }
+          { text: "“有一点结果。”虽然自己也觉得很难评价。", type: "dungbeetle" },
+          { text: "平静地说：“还行。”", type: "capybara" },
+          { text: "先吃口东西压压惊。", type: "monkey" },
+          { text: "先想知道同门是不是也没进展。", type: "giraffe" }
         ]
       },
       {
-        question: "导师在群里发“明天大家汇报一下进展”时，你的第一反应是？",
+        title: "组会前一天，你通常在？",
         options: [
-          { text: "先去觅食，吃完再慌。", type: "monkey" },
-          { text: "立刻打探谁也没进展，先找同类。", type: "giraffe" },
-          { text: "把现有的乱七八糟先裱起来，勉强能汇报。", type: "dungbeetle" },
-          { text: "脑子空白，进入待机状态。", type: "paramecium" },
-          { text: "明天就明天吧，先活到明天。", type: "capybara" },
-          { text: "开始慢慢想，但想得太慢，第二天再说。", type: "snail" }
+          { text: "边吃边赶 PPT。", type: "monkey" },
+          { text: "偷看别人做了几页。", type: "giraffe" },
+          { text: "包装不太行的结果。", type: "dungbeetle" },
+          { text: "对着空白 PPT 发呆。", type: "paramecium" }
         ]
       },
       {
-        question: "你的论文或代码文件命名风格更像？",
+        title: "看到同门发 paper，你第一反应是？",
         options: [
-          { text: "draft_final_final_吃完再改_这次真最终版。", type: "monkey" },
-          { text: "会先参考同门命名方式，看看别人怎么存。", type: "giraffe" },
-          { text: "先不管命名，先把这坨东西滚出来。", type: "dungbeetle" },
-          { text: "文件夹常年叫“新建文件夹”。", type: "paramecium" },
-          { text: "命名随缘，但你觉得自己都找得到。", type: "capybara" },
-          { text: "只有一个文件，改了无数次，没新建过第二个。", type: "snail" }
+          { text: "他是不是背着我偷偷卷。", type: "giraffe" },
+          { text: "我的东西更像屎了，但还得写。", type: "dungbeetle" },
+          { text: "挺好，祝福，继续活着。", type: "capybara" },
+          { text: "我是不是也该写了，然后没动。", type: "snail" }
         ]
       },
       {
-        question: "你如何描述自己目前的科研进展？",
+        title: "数据、代码或者实验崩了，你会？",
         options: [
-          { text: "在推进，只是推进途中会频繁停下来吃东西。", type: "monkey" },
-          { text: "说不清自己做了多少，但知道别人做了多少。", type: "giraffe" },
-          { text: "很难看，但一直在推，总有一天能交差。", type: "dungbeetle" },
-          { text: "什么进展，我在空转。", type: "paramecium" },
-          { text: "有在做，但我不太在乎速度。", type: "capybara" },
-          { text: "缓慢移动中，ETA 未知。", type: "snail" }
+          { text: "先吃点东西，恢复生命体征。", type: "monkey" },
+          { text: "看别人是不是也崩了。", type: "giraffe" },
+          { text: "崩就崩吧，继续硬着头皮做。", type: "dungbeetle" },
+          { text: "大脑待机，只会点头和呼吸。", type: "paramecium" }
         ]
       },
       {
-        question: "听说同门最近发了篇不错的论文，你的感受是？",
+        title: "你写论文时最像？",
         options: [
-          { text: "先去吃点东西压压惊，再来嫉妒。", type: "monkey" },
-          { text: "立刻研究他最近到底在干什么。", type: "giraffe" },
-          { text: "默默把自己的粪球滚得更用力一点。", type: "dungbeetle" },
-          { text: "感觉大脑更空白了。", type: "paramecium" },
-          { text: "替他高兴，然后继续泡在水里。", type: "capybara" },
-          { text: "感受到了，但我移动速度太慢来不及焦虑。", type: "snail" }
+          { text: "写一口，吃一口。", type: "monkey" },
+          { text: "写不下去就看别人进度。", type: "giraffe" },
+          { text: "一天磨十个字。", type: "snail" },
+          { text: "能写就写，不能写就算了。", type: "capybara" }
         ]
       },
       {
-        question: "你在办公室的存在感更像哪一种？",
+        title: "你的科研进展更像？",
         options: [
-          { text: "零食补给站，大家都知道来我这儿找吃的。", type: "monkey" },
-          { text: "信息收集站，谁在做什么我大概都知道。", type: "giraffe" },
-          { text: "一个低头苦干的背影，压力值很高。", type: "dungbeetle" },
-          { text: "几乎隐形，有时大家会忘了我在。", type: "paramecium" },
-          { text: "稳定的情绪锚点，办公室定心丸。", type: "capybara" },
-          { text: "安静地待着，速度极慢但从不离开。", type: "snail" }
+          { text: "粪球越滚越大。", type: "dungbeetle" },
+          { text: "单细胞随机游走。", type: "paramecium" },
+          { text: "水豚晒太阳。", type: "capybara" },
+          { text: "蜗牛爬墙。", type: "snail" }
         ]
       },
       {
-        question: "你的科研动力主要来自？",
+        title: "被导师批评后，你通常？",
         options: [
-          { text: "吃到好吃的以后短暂爆发的工作欲。", type: "monkey" },
-          { text: "看到同门在努力，产生的被迫卷动力。", type: "giraffe" },
-          { text: "已经推这么久了，不能白费。", type: "dungbeetle" },
-          { text: "我也不知道，可能是惯性。", type: "paramecium" },
-          { text: "没有很强的动力，但也不焦虑。", type: "capybara" },
-          { text: "每天移动 0.5 厘米，积少成多。", type: "snail" }
+          { text: "表面听训，内心想等会吃什么。", type: "monkey" },
+          { text: "看看别人有没有也被骂。", type: "giraffe" },
+          { text: "开始怀疑自己有没有脑子。", type: "paramecium" },
+          { text: "回去用三天改一个小标题。", type: "snail" }
         ]
       },
       {
-        question: "导师叫你去开个小会，你的心理活动是？",
+        title: "你最怕什么？",
         options: [
-          { text: "会前先买个零食，壮壮胆。", type: "monkey" },
-          { text: "迅速回忆同门最近汇报了什么，估算相对位置。", type: "giraffe" },
-          { text: "深呼吸，把现有进展在脑子里滚一遍。", type: "dungbeetle" },
-          { text: "脑子白屏，默默走过去。", type: "paramecium" },
-          { text: "好的，走。", type: "capybara" },
-          { text: "慢慢走过去，到了再慢慢组织语言。", type: "snail" }
+          { text: "滚了很久，发现它真的是一坨。", type: "dungbeetle" },
+          { text: "自己没慌，导师先慌了。", type: "capybara" },
+          { text: "办公室没有零食。", type: "monkey" },
+          { text: "一学期过去，PPT 只多了一页。", type: "snail" }
         ]
       },
       {
-        question: "你觉得自己最大的科研障碍是？",
+        title: "哪句话最像你？",
         options: [
-          { text: "太依赖吃东西维持状态。", type: "monkey" },
-          { text: "太关注别人，自己容易分心。", type: "giraffe" },
-          { text: "方法不对，但又只能先硬推。", type: "dungbeetle" },
-          { text: "脑子不转，不知道为什么。", type: "paramecium" },
-          { text: "太佛，缺乏紧迫感。", type: "capybara" },
-          { text: "速度太慢，但真的快不起来。", type: "snail" }
-        ]
-      },
-      {
-        question: "你私下最认同哪句话？",
-        options: [
-          { text: "吃饱了才能工作，这是基本需求。", type: "monkey" },
-          { text: "了解别人的进展，是我保持清醒的方式。", type: "giraffe" },
-          { text: "不管多烂先滚出来，总比没有强。", type: "dungbeetle" },
-          { text: "我也不知道我在干什么，但我还没走。", type: "paramecium" },
-          { text: "焦虑没用，活着就够了。", type: "capybara" },
-          { text: "慢慢来，我在路上。", type: "snail" }
-        ]
-      },
-      {
-        question: "毕业后，你最可能说的一句话是？",
-        options: [
-          { text: "终于可以放开了吃，之前压力大吃太多了。", type: "monkey" },
-          { text: "还挺好奇那几个同门后来做得怎么样。", type: "giraffe" },
-          { text: "我以为滚不出来，结果还是滚出来了。", type: "dungbeetle" },
-          { text: "我到现在都不确定我做了什么，但我毕业了。", type: "paramecium" },
-          { text: "挺好的，一切都过去了。然后呢？", type: "capybara" },
-          { text: "我是最后一个到终点的，但我到了。", type: "snail" }
+          { text: "我吃一口就开始。", type: "monkey" },
+          { text: "哥，看看你数据呗。", type: "giraffe" },
+          { text: "虽然很烂，但先写完。", type: "dungbeetle" },
+          { text: "都行，问题不大。", type: "capybara" }
         ]
       }
     ];
@@ -1039,14 +900,9 @@
         emoji: "🐒",
         name: "学术吗喽",
         subtitle: "零食巡逻型灵长类动物",
-        description: "你不是不科研，你只是需要先把自己从“学术受害者”哄回“勉强能工作的人类”。到工位先觅食，DDL 前先吃一口，组会前也得补充热量。你的科研进度不稳定，但咀嚼频率非常稳定。",
+        description: "你到工位第一件事不是科研，而是先找点吃的哄自己开心。办公室零食地图你比课题路线图还熟。科研进度不稳定，但咀嚼频率很稳定。",
         quote: "我吃一口就开始。",
-        symptoms: [
-          "工位抽屉像小卖部。",
-          "打开电脑前先打开零食袋。",
-          "靠糖分和脆响声维持科研尊严。"
-        ],
-        share: "到工位先觅食，靠零食把自己哄回能工作的状态。",
+        share: "到工位先找零食，靠吃东西把自己哄回能科研的状态。",
         stats: {
           danger: "★★★☆☆",
           pressure: "★★★★☆",
@@ -1056,15 +912,10 @@
       giraffe: {
         emoji: "🦒",
         name: "学术长颈鹿",
-        subtitle: "屏幕窥探型高颈预警动物",
-        description: "你热衷于观察别人的屏幕、PPT、代码、数据图和文件命名方式。你不是八卦，你只是需要了解其他人的科研进度，好让自己安心。同门没进展你会松一口气，同门有进展你会立刻进入高颈警戒模式。",
+        subtitle: "屏幕窥探型高颈动物",
+        description: "你热衷于了解同门科研进度，好让自己安心。同门没做出来，你焦虑；同门做出来了，你更焦虑。",
         quote: "哥，看看你数据呗。",
-        symptoms: [
-          "路过别人座位会自动降速。",
-          "听到“我也没啥进展”会获得短暂安宁。",
-          "害怕同门没进展，更害怕同门发 Science。"
-        ],
-        share: "热衷窥探同门屏幕，生怕别人做不出来，更怕别人全做出来。",
+        share: "热衷观察同门屏幕和科研进度，同门没进展焦虑，有进展更焦虑。",
         stats: {
           danger: "★★★★☆",
           pressure: "★★★☆☆",
@@ -1074,15 +925,10 @@
       dungbeetle: {
         emoji: "🪲",
         name: "学术屎壳郎",
-        subtitle: "硬着头皮粪球推进型",
-        description: "你的科研像一颗不好看、也不轻松、但一直在往前滚的球。别人问方向，你先滚；别人问成果，你还在滚。你不一定优雅，但你很能扛。虽然过程丑陋，至少东西会被你硬生生推进去。",
-        quote: "虽然很烂，但先滚完。",
-        symptoms: [
-          "PPT 里常见“初步探索”和“后续工作”。",
-          "东西不好看，但真的一直在做。",
-          "“已经做这么久了”是最强推进理由。"
-        ],
-        share: "方法不一定优雅，但会硬着头皮把这坨东西往前滚。",
+        subtitle: "粪球推进型现实主义生物",
+        description: "你觉得自己的数据和论文像屎一样。但为了毕业，也只能硬着头皮把粪球越滚越大。丑是丑了点，但至少滚起来了。",
+        quote: "虽然很烂，但先写完。",
+        share: "觉得自己的东西很烂，但还是会硬着头皮把它滚完。",
         stats: {
           danger: "★★★★★",
           pressure: "★★★★☆",
@@ -1092,15 +938,10 @@
       paramecium: {
         emoji: "🦠",
         name: "学术草履虫",
-        subtitle: "大脑空白型单细胞科研生物",
-        description: "你经常对着屏幕发呆，大脑像开了机又像没完全开。不是不努力，而是 CPU 过载后长期停在保护模式。你是最基础的科研生命体，单细胞，但还活着；没思路，但还坐在工位上。",
-        quote: "我在想……我忘了我在想什么。",
-        symptoms: [
-          "开了五个标签页，一个都没看进去。",
-          "坐在工位，但脑子不在工位。",
-          "组会汇报靠即兴发挥和命。"
-        ],
-        share: "单细胞科研生物，大脑常年显示“暂无内容”，但人还在工位上。",
+        subtitle: "单细胞空白型生命体",
+        description: "面对课题、论文、研究意义和未来方向，你的大脑一片空白。再仔细一想，发现自己可能根本没有脑子。但问题不大，至少还在进行简单生命活动。",
+        quote: "啊？这个也要想吗？",
+        share: "大脑长期空白，像单细胞生物一样进行基本生命活动。",
         stats: {
           danger: "★★★★★",
           pressure: "★★★★★",
@@ -1110,15 +951,10 @@
       capybara: {
         emoji: "🦫",
         name: "学术卡皮巴拉",
-        subtitle: "情绪稳定型置生死于度外动物",
-        description: "你靠的不是高产，而是令人发指的平静。导师批了？没事。同门发 Science 了？替他高兴。DDL 到了？先喝口水。你不是没有压力，你只是把压力放进水里泡了一下，出来以后还能继续活。",
-        quote: "焦虑没用，活着就够了。",
-        symptoms: [
-          "办公室的人把你当情绪锚点。",
-          "你不焦虑，反而让周围人更焦虑。",
-          "导师很难拿捏你，因为你反应过于平稳。"
-        ],
-        share: "情绪稳定得离谱，天塌下来也会先喝口水再决定要不要慌。",
+        subtitle: "低心率稳定型生物",
+        description: "不论导师找还是导员找，不论数据崩还是论文被打回，你的心跳都不会加速一下。你已经将生死置之度外，稳定得像一块温热的石头。",
+        quote: "都行，问题不大。",
+        share: "情绪稳定得离谱，导师找也不慌，数据崩了也不急。",
         stats: {
           danger: "★★★☆☆",
           pressure: "★★★★☆",
@@ -1128,15 +964,10 @@
       snail: {
         emoji: "🐌",
         name: "学术蜗牛",
-        subtitle: "极慢推进型低速科研动物",
-        description: "你在前进，只是肉眼不可见。每天推进 0.5 厘米，改文档、改代码、改 PPT 日期，速度慢得让人怀疑你是不是静止了。但你并没有停下。你不快，你只是把毕业做成了一项耐力运动。",
-        quote: "我在前进，只是肉眼不可见。",
-        symptoms: [
-          "每周 PPT 主要更新内容是日期。",
-          "永远处于“快完成了”的阶段。",
-          "移动极慢，但的确还在路上。"
-        ],
-        share: "推进极慢，但一直没放弃，属于低速但持久的科研生物。",
+        subtitle: "低速推进型软体科研生物",
+        description: "你的学术进展极其缓慢。第 1 周和第 16 周组会 PPT 没什么区别。你不是没动，只是肉眼看不出来。",
+        quote: "我在改了，真的在改了。",
+        share: "学术进展极慢，但坚称自己一直在推进，而且确实还没彻底停下。",
         stats: {
           danger: "★★★★☆",
           pressure: "★★★★★",
@@ -1155,13 +986,12 @@
     };
 
     const screenIds = ["start-screen", "quiz-screen", "loading-screen", "result-screen"];
-    const letters = ["A", "B", "C", "D", "E", "F"];
+    const letters = ["A", "B", "C", "D"];
     const startBtn = document.getElementById("start-btn");
     const prevBtn = document.getElementById("prev-btn");
     const restartQuizBtn = document.getElementById("restart-quiz-btn");
     const restartBtn = document.getElementById("restart-btn");
     const copyBtn = document.getElementById("copy-btn");
-    const saveBtn = document.getElementById("save-btn");
     const progressText = document.getElementById("progress-text");
     const progressFill = document.getElementById("progress-fill");
     const questionIndex = document.getElementById("question-index");
@@ -1172,20 +1002,17 @@
     const resultSubtitle = document.getElementById("result-subtitle");
     const resultQuote = document.getElementById("result-quote");
     const resultDescription = document.getElementById("result-description");
-    const resultSymptoms = document.getElementById("result-symptoms");
     const resultStatsGrid = document.getElementById("result-stats-grid");
     const toast = document.getElementById("toast");
     const copyFallback = document.getElementById("copy-fallback");
 
     let toastTimer = null;
-    let html2canvasPromise = null;
 
     startBtn.addEventListener("click", startQuiz);
     prevBtn.addEventListener("click", goToPreviousQuestion);
     restartQuizBtn.addEventListener("click", resetToStart);
     restartBtn.addEventListener("click", resetToStart);
     copyBtn.addEventListener("click", copyResult);
-    saveBtn.addEventListener("click", saveScreenshot);
 
     function createEmptyScores() {
       return {
@@ -1224,9 +1051,8 @@
       progressText.textContent = `${state.currentQuestion + 1} / ${questions.length}`;
       progressFill.style.width = `${progress}%`;
       questionIndex.textContent = `第 ${state.currentQuestion + 1} 题`;
-      questionTitle.textContent = current.question;
+      questionTitle.textContent = current.title;
       prevBtn.disabled = state.currentQuestion === 0;
-
       optionsContainer.innerHTML = "";
 
       current.options.forEach((option, index) => {
@@ -1254,7 +1080,7 @@
       state.answers[state.currentQuestion] = type;
       state.scores[type] += 1;
 
-      if (state.currentQuestion === 10) {
+      if (state.currentQuestion === 9) {
         state.identityAnswer = type;
       }
 
@@ -1282,7 +1108,7 @@
         state.finalResultKey = resolveFinalResult();
         renderResult(state.finalResultKey);
         showScreen("result-screen");
-      }, 900);
+      }, 800);
     }
 
     function clearLoadingTimer() {
@@ -1304,8 +1130,7 @@
         return state.identityAnswer;
       }
 
-      const randomIndex = Math.floor(Math.random() * candidates.length);
-      return candidates[randomIndex];
+      return candidates[Math.floor(Math.random() * candidates.length)];
     }
 
     function renderResult(resultKey) {
@@ -1314,14 +1139,8 @@
       resultEmoji.textContent = result.emoji;
       resultName.textContent = result.name;
       resultSubtitle.textContent = result.subtitle;
-      resultQuote.textContent = `经典台词：${result.quote}`;
+      resultQuote.textContent = `经典台词：“${result.quote}”`;
       resultDescription.textContent = result.description;
-
-      resultSymptoms.innerHTML = `
-        <h3 class="section-title">典型症状</h3>
-        ${result.symptoms.map((item) => `<div class="symptom">${item}</div>`).join("")}
-      `;
-
       resultStatsGrid.innerHTML = `
         <div class="stat-item"><span>学术危险等级</span><strong>${result.stats.danger}</strong></div>
         <div class="stat-item"><span>导师血压贡献值</span><strong>${result.stats.pressure}</strong></div>
@@ -1333,18 +1152,13 @@
       const result = results[state.finalResultKey];
       const link = location.protocol.startsWith("http") ? location.href : "";
       const lines = [
-        `我测出来是【${result.name}】：`,
+        `我测出来是【${result.name}】`,
         result.share,
         `经典台词：${result.quote}`,
         "来测测你是哪种学术动物："
       ];
 
-      if (link) {
-        lines.push(link);
-      } else {
-        lines.push("本地预览版暂未部署。");
-      }
-
+      lines.push(link || "本地预览版暂未部署。");
       return lines.join("\n");
     }
 
@@ -1365,53 +1179,6 @@
         const copied = document.execCommand("copy");
         showToast(copied ? "结果文案已复制" : "复制失败，请手动复制");
       }
-    }
-
-    async function saveScreenshot() {
-      if (!state.finalResultKey) {
-        return;
-      }
-
-      const poster = document.getElementById("result-poster");
-
-      try {
-        showToast("正在生成截图…");
-        const html2canvas = await ensureHtml2Canvas();
-        const canvas = await html2canvas(poster, {
-          backgroundColor: null,
-          scale: Math.min(window.devicePixelRatio || 1, 2),
-          useCORS: true
-        });
-        const link = document.createElement("a");
-        link.download = `${state.finalResultKey}-academic-animal.png`;
-        link.href = canvas.toDataURL("image/png");
-        link.click();
-        showToast("截图已保存");
-      } catch (error) {
-        window.print();
-        showToast("未能生成图片，已打开打印面板");
-      }
-    }
-
-    function ensureHtml2Canvas() {
-      if (window.html2canvas) {
-        return Promise.resolve(window.html2canvas);
-      }
-
-      if (html2canvasPromise) {
-        return html2canvasPromise;
-      }
-
-      html2canvasPromise = new Promise((resolve, reject) => {
-        const script = document.createElement("script");
-        script.src = "https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js";
-        script.async = true;
-        script.onload = () => resolve(window.html2canvas);
-        script.onerror = reject;
-        document.head.appendChild(script);
-      });
-
-      return html2canvasPromise;
     }
 
     function resetToStart() {
